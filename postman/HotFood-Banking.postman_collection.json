@@ -1,0 +1,175 @@
+{
+  "info": {
+    "name": "Hot Food Net Banking API",
+    "description": "REST API collection for the Hot Food Net Banking APM/RUM test application. Set the {{baseUrl}} and {{token}} collection variables (token is auto-filled by the Login request's test script).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) { pm.collectionVariables.set('token', res.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"customer@hotfood.com\",\n  \"password\": \"Password@123\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"New User\",\n  \"email\": \"newuser@hotfood.com\",\n  \"phone\": \"9800099999\",\n  \"password\": \"Password@123\"\n}" },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        { "name": "Logout", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/auth/logout" } },
+        { "name": "Forgot Password", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"customer@hotfood.com\"\n}" }, "url": "{{baseUrl}}/auth/forgot-password" } },
+        { "name": "Reset Password", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"customer@hotfood.com\",\n  \"otp\": \"123456\",\n  \"newPassword\": \"NewPassword@123\"\n}" }, "url": "{{baseUrl}}/auth/reset-password" } },
+        { "name": "Current User (me)", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/auth/me" } }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        { "name": "Get Dashboard", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/dashboard" } }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        { "name": "List Accounts", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/accounts" } },
+        { "name": "Get Account By Id", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/accounts/1" } }
+      ]
+    },
+    {
+      "name": "Transfer",
+      "item": [
+        {
+          "name": "Fund Transfer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"payeeName\": \"Rahul Sharma\",\n  \"accountNumber\": \"123456789012\",\n  \"ifsc\": \"HDFC0001234\",\n  \"amount\": 500.00,\n  \"remarks\": \"Rent\",\n  \"protocol\": \"IMPS\"\n}" },
+            "url": "{{baseUrl}}/transfer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Beneficiaries",
+      "item": [
+        { "name": "List Beneficiaries", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/beneficiaries" } },
+        { "name": "Add Beneficiary", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Priya Nair\",\n  \"accountNumber\": \"998877665544\",\n  \"ifsc\": \"ICIC0004567\",\n  \"nickname\": \"Priya\"\n}" }, "url": "{{baseUrl}}/beneficiaries" } },
+        { "name": "Update Beneficiary", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nickname\": \"Priya Updated\"\n}" }, "url": "{{baseUrl}}/beneficiaries/1" } },
+        { "name": "Delete Beneficiary", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/beneficiaries/1" } }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        { "name": "List Transactions", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/transactions?page=0&size=20" } },
+        { "name": "Export Transactions (CSV)", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/transactions/export?format=csv" } }
+      ]
+    },
+    {
+      "name": "Investments (FD/RD)",
+      "item": [
+        { "name": "List Investments", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/investments" } },
+        { "name": "Calculate Maturity", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/investments/calculate?principal=100000&tenureMonths=12&type=FD" } },
+        { "name": "Create Investment", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"type\": \"FD\",\n  \"principal\": 100000,\n  \"tenureMonths\": 12\n}" }, "url": "{{baseUrl}}/investments" } }
+      ]
+    },
+    {
+      "name": "Cards",
+      "item": [
+        { "name": "List Cards", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/cards" } },
+        { "name": "Card Transactions", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/cards/1/transactions" } },
+        { "name": "Pay Card Bill", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"amount\": 5000\n}" }, "url": "{{baseUrl}}/cards/1/pay" } }
+      ]
+    },
+    {
+      "name": "Loans",
+      "item": [
+        { "name": "List Loans", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/loans" } },
+        { "name": "Calculate EMI", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/loans/calculate-emi?principal=500000&tenureMonths=60&rate=9.5" } },
+        { "name": "Create Loan", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"type\": \"PERSONAL\",\n  \"principal\": 500000,\n  \"tenureMonths\": 60\n}" }, "url": "{{baseUrl}}/loans" } },
+        { "name": "Foreclose Loan", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/loans/1/foreclose" } }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        { "name": "Update Profile", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"address\": \"New Address\",\n  \"city\": \"Bengaluru\"\n}" }, "url": "{{baseUrl}}/profile" } },
+        { "name": "Change Password", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"oldPassword\": \"Password@123\",\n  \"newPassword\": \"NewPassword@123\"\n}" }, "url": "{{baseUrl}}/profile/change-password" } }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        { "name": "List Notifications", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/notifications" } },
+        { "name": "Unread Count", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/notifications/unread-count" } }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        { "name": "Summary", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/summary" } },
+        { "name": "Users", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/users" } },
+        { "name": "Accounts", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/accounts" } },
+        { "name": "Transactions", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/transactions" } },
+        { "name": "Audit Logs", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/audit-logs" } },
+        { "name": "Login History", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/login-history" } }
+      ]
+    },
+    {
+      "name": "APM Simulation",
+      "item": [
+        { "name": "Latency - Fast", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/latency/fast" } },
+        { "name": "Latency - Medium", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/latency/medium" } },
+        { "name": "Latency - Slow", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/latency/slow" } },
+        { "name": "Latency - Very Slow", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/latency/very-slow" } },
+        { "name": "Latency - Random", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/latency/random" } },
+        { "name": "CPU Load", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/cpu?durationMs=2000" } },
+        { "name": "Memory Allocation", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/memory?sizeMb=50&holdMs=5000" } },
+        { "name": "DB Stress - Light", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/db?complexity=light" } },
+        { "name": "DB Stress - Heavy", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/db?complexity=heavy" } },
+        { "name": "Thread Pool Pressure", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/thread?count=20&durationMs=3000" } },
+        { "name": "Error - 500", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/error/500" } },
+        { "name": "Error - 404", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/error/404" } },
+        { "name": "Error - NPE", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/error/npe" } },
+        { "name": "Error - SQL Exception", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/error/sql" } },
+        { "name": "External Service - UPI", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/external/upi" } },
+        { "name": "External Service - Payment Gateway", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/external/payment-gateway" } },
+        { "name": "External Service - SMS", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/external/sms" } },
+        { "name": "External Service - Credit Bureau", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/external/credit-bureau" } }
+      ]
+    },
+    {
+      "name": "Monitoring",
+      "item": [
+        { "name": "Health", "request": { "method": "GET", "url": "http://localhost:8080/actuator/health" } },
+        { "name": "Metrics", "request": { "method": "GET", "url": "http://localhost:8080/actuator/metrics" } },
+        { "name": "Prometheus", "request": { "method": "GET", "url": "http://localhost:8080/actuator/prometheus" } }
+      ]
+    }
+  ]
+}
