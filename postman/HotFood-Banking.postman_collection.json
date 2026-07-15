@@ -141,29 +141,6 @@
       ]
     },
     {
-      "name": "APM Simulation",
-      "item": [
-        { "name": "Latency - Fast", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/latency/fast" } },
-        { "name": "Latency - Medium", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/latency/medium" } },
-        { "name": "Latency - Slow", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/latency/slow" } },
-        { "name": "Latency - Very Slow", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/latency/very-slow" } },
-        { "name": "Latency - Random", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/latency/random" } },
-        { "name": "CPU Load", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/cpu?durationMs=2000" } },
-        { "name": "Memory Allocation", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/memory?sizeMb=50&holdMs=5000" } },
-        { "name": "DB Stress - Light", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/db?complexity=light" } },
-        { "name": "DB Stress - Heavy", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/db?complexity=heavy" } },
-        { "name": "Thread Pool Pressure", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/thread?count=20&durationMs=3000" } },
-        { "name": "Error - 500", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/error/500" } },
-        { "name": "Error - 404", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/error/404" } },
-        { "name": "Error - NPE", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/error/npe" } },
-        { "name": "Error - SQL Exception", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/error/sql" } },
-        { "name": "External Service - UPI", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/external/upi" } },
-        { "name": "External Service - Payment Gateway", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/external/payment-gateway" } },
-        { "name": "External Service - SMS", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/external/sms" } },
-        { "name": "External Service - Credit Bureau", "request": { "method": "GET", "url": "{{baseUrl}}/simulate/external/credit-bureau" } }
-      ]
-    },
-    {
       "name": "Monitoring",
       "item": [
         { "name": "Health", "request": { "method": "GET", "url": "http://localhost:8080/actuator/health" } },

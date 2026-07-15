@@ -13,7 +13,7 @@
         </root>
     </springProfile>
 
-    <!-- Structured JSON console appender for non-local profiles (docker, staging, prod)
+    <!-- Structured JSON console appender for non-local profiles (staging, prod)
          so log shippers / APM agents can parse fields directly. -->
     <springProfile name="!local &amp; !dev &amp; !default">
         <appender name="JSON_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">

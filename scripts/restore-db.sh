@@ -18,7 +18,7 @@ if [ "$CONFIRM" != "y" ] && [ "$CONFIRM" != "Y" ]; then
   exit 1
 fi
 
-docker compose exec -T postgres psql -U banking_user -d bankingdb -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
-docker compose exec -T postgres psql -U banking_user -d bankingdb < "$FILE"
+sudo -u postgres psql -d bankingdb -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+sudo -u postgres psql -d bankingdb < "$FILE"
 
 echo "==> Restore complete."

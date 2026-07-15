@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Starts the full stack (postgres + backend + frontend) in the background.
+# Starts the full stack (postgres + backend + nginx) via systemd.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 echo "==> Starting Hot Food banking stack"
-docker compose up -d --build
+sudo systemctl start postgresql banking-backend nginx
 
 echo "==> Waiting for backend health check..."
 for i in $(seq 1 60); do
